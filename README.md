@@ -1,151 +1,100 @@
-# FinanTech Solutions — API REST
+# FinanTech Solutions — REST API
 
-## Descripción del proyecto
+## Descripción
 
-FinanTech Solutions es un sistema de gestión financiera
-orientado a la administración de usuarios, préstamos,
-cuotas, pagos y notificaciones en tiempo real.
+FinanTech Solutions es un sistema de gestión financiera desarrollado para administrar solicitudes de préstamos, clientes, cuotas, pagos y notificaciones en tiempo real.
 
-El backend está desarrollado con ASP.NET Core Web API,
-utilizando una arquitectura por capas, autenticación JWT
-y SQL Server como sistema de base de datos.
+El backend proporciona una API REST que permite la comunicación con una aplicación frontend desarrollada con React, TypeScript y shadcn/ui.
 
 ## Tecnologías utilizadas
 
-- .NET 10
-- ASP.NET Core Web API
+- ASP.NET Core Web API — .NET 10
 - C#
 - Entity Framework Core
 - SQL Server
-- JWT (JSON Web Token)
+- JWT Authentication
 - BCrypt
 - SignalR
 - Swagger / OpenAPI
+- LINQ
 - Git y GitHub
 
 ## Funcionalidades principales
 
-### Autenticación y seguridad
+### Administrador
 
-- Registro de clientes.
-- Inicio de sesión.
-- Autenticación mediante JWT.
-- Autorización basada en roles.
-- Recuperación de contraseña mediante códigos.
-- Hash de contraseñas con BCrypt.
-- Invalidación de tokens anteriores.
-- Protección contra solicitudes excesivas.
-- Manejo global de excepciones.
-
-### Módulo administrador
-
-- Gestión de usuarios.
-- Activación y desactivación de cuentas.
-- Administración de tipos de préstamos.
-- Evaluación de solicitudes de préstamos.
-- Aprobación y rechazo de solicitudes.
-- Generación automática de cronogramas.
-- Registro y consulta de pagos.
 - Dashboard con indicadores financieros.
+- Gestión de usuarios.
+- Administración de tipos de préstamos.
+- Aprobación y rechazo de solicitudes.
+- Generación de cronogramas de cuotas.
+- Registro y consulta de pagos.
+- Consulta de ingresos mensuales.
+- Gestión de notificaciones.
 
-### Módulo cliente
+### Cliente
 
-- Consulta del perfil.
+- Registro e inicio de sesión.
+- Recuperación de contraseña.
+- Dashboard financiero personal.
 - Solicitud de préstamos.
-- Consulta del estado de solicitudes.
-- Visualización del cronograma de pagos.
-- Consulta de cuotas pendientes y vencidas.
+- Consulta de préstamos y cuotas.
 - Historial de pagos.
-- Consulta de comprobantes internos.
-- Dashboard personalizado.
-
-### Notificaciones en tiempo real
-
-- Notificaciones mediante SignalR.
-- Aprobación y rechazo de préstamos.
-- Confirmación de pagos.
-- Recordatorios de cuotas próximas a vencer.
-- Alertas de cuotas vencidas.
-- Notificaciones de préstamos finalizados.
-- Contador de notificaciones no leídas.
+- Consulta de comprobantes.
+- Notificaciones en tiempo real.
+- Consulta del perfil personal.
 
 ## Arquitectura del proyecto
 
-```text
-FinanTech.Api/
-├── Controllers/
-├── Data/
-├── DTOs/
-├── Helpers/
-├── Hubs/
-├── Interfaces/
-├── Middlewares/
-├── Migrations/
-├── Models/
-├── Repositories/
-├── Services/
-├── Properties/
-├── appsettings.json
-├── FinanTech.Api.csproj
-├── Program.cs
-└── README.md
-```
+| Carpeta | Responsabilidad |
+|---|---|
+| Controllers | Endpoints de la API REST |
+| Models | Entidades del sistema |
+| DTOs | Transferencia de datos |
+| Data | Contexto y configuración de base de datos |
+| Services | Lógica de negocio |
+| Repositories | Acceso a datos |
+| Interfaces | Contratos de servicios |
+| Helpers | Funciones auxiliares |
+| Hubs | Comunicación en tiempo real |
+| Middlewares | Procesamiento de solicitudes |
+| Migrations | Migraciones de base de datos |
 
-## Base de datos
+## Seguridad
 
-El sistema utiliza SQL Server y Entity Framework Core
-para administrar las siguientes entidades:
-
-- Roles
-- Usuarios
-- TiposPrestamo
-- Prestamos
-- Cuotas
-- Pagos
-- Notificaciones
-- RecuperacionesPassword
-- RecordatoriosCuota
-
-## Endpoints principales
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | /api/Auth/registro | Registrar cliente |
-| POST | /api/Auth/login | Iniciar sesión |
-| GET | /api/Auth/perfil | Consultar perfil |
-| GET | /api/Usuarios | Listar usuarios |
-| GET | /api/TiposPrestamo/activos | Tipos disponibles |
-| POST | /api/Prestamos | Solicitar préstamo |
-| GET | /api/Prestamos/mis-prestamos | Mis préstamos |
-| PATCH | /api/Prestamos/{id}/aprobar | Aprobar préstamo |
-| PATCH | /api/Prestamos/{id}/rechazar | Rechazar préstamo |
-| GET | /api/Cuotas/mis-cuotas | Consultar cuotas |
-| POST | /api/Pagos | Registrar pago |
-| GET | /api/Pagos/mis-pagos | Historial de pagos |
-| GET | /api/Dashboard/resumen | Dashboard administrador |
-| GET | /api/DashboardCliente/resumen | Dashboard cliente |
-| GET | /api/Notificaciones | Consultar notificaciones |
+- Autenticación mediante tokens JWT.
+- Contraseñas protegidas mediante BCrypt.
+- Autorización basada en roles.
+- Validación de usuarios activos.
+- Invalidación de tokens ante cambios de contraseña.
+- Limitación de solicitudes de autenticación.
+- Protección de configuraciones sensibles mediante User Secrets.
 
 ## Instalación y ejecución
 
-### Requisitos
+### 1. Clonar el repositorio
 
-- SDK de .NET 10.
+```bash
+git clone https://github.com/christianponzon/FinanTech-API.git
+cd FinanTech-API
+```
+
+### 2. Requisitos
+
+- .NET SDK 10.
 - SQL Server Express.
-- SQL Server Management Studio.
-- Visual Studio Code o Visual Studio.
-- Git.
+- SQL Server Management Studio (opcional).
+- Visual Studio Code o Visual Studio compatible.
 
-### Restaurar dependencias
+### 3. Restaurar dependencias
 
 ```bash
 dotnet restore
 ```
 
-### Configurar la base de datos
+### 4. Configurar la base de datos
 
-Modificar la cadena de conexión en appsettings.json
-según la instancia local de SQL Server.
+La conexión se encuentra en `appsettings.json`.
 
 ```json
 {
@@ -155,10 +104,11 @@ según la instancia local de SQL Server.
 }
 ```
 
-### Configurar la clave JWT
+Modificar la instancia de SQL Server si fuera necesario.
 
-Utilizar .NET User Secrets para almacenar una clave
-JWT segura, sin publicarla en el repositorio.
+### 5. Configurar la clave JWT
+
+Ejecutar en PowerShell:
 
 ```powershell
 dotnet user-secrets init
@@ -170,92 +120,76 @@ $rng.Dispose()
 
 $key = [Convert]::ToBase64String($bytes)
 
-dotnet user-secrets set "Jwt:Key" $key
+dotnet user-secrets set "Jwt:Key" "$key"
 ```
 
-### Configurar el administrador inicial
-
-Configurar una contraseña segura mediante User Secrets.
-
-```powershell
-dotnet user-secrets set "Admin:Password" "TU_CONTRASEÑA_SEGURA"
-```
-
-El administrador inicial se crea automáticamente
-al ejecutar la API en el entorno de desarrollo.
-
-Correo: admin@finantech.com
-
-La contraseña será la configurada mediante User Secrets.
-
-
-### Aplicar las migraciones
-
-```bash
-dotnet tool install --global dotnet-ef --version 10.0.15
-```
-
-Si dotnet-ef no está disponible, instalar una versión
-compatible con Entity Framework Core 10.
+### 6. Aplicar las migraciones
 
 ```bash
 dotnet ef database update
 ```
 
-### Ejecutar la API
+Se requiere tener instalada una versión compatible de la herramienta `dotnet-ef`.
+
+### 7. Ejecutar la API
 
 ```bash
-dotnet run
+dotnet run --urls http://localhost:5031
 ```
 
-### Documentación Swagger
+### 8. Acceder a Swagger
 
 http://localhost:5031/swagger
 
-El puerto puede variar según la configuración local.
+Swagger está disponible en el entorno de desarrollo.
 
-## Comunicación en tiempo real
+## Principales endpoints
 
-Endpoint SignalR:
+| Método | Endpoint | Descripción |
+|---|---|---|
+| POST | /api/Auth/login | Inicio de sesión |
+| POST | /api/Auth/registro | Registro de clientes |
+| GET | /api/Auth/perfil | Perfil del usuario |
+| GET | /api/Usuarios | Gestión de usuarios |
+| GET | /api/TiposPrestamo/activos | Tipos de préstamos disponibles |
+| POST | /api/Prestamos | Solicitar préstamo |
+| GET | /api/Prestamos/mis-prestamos | Préstamos del cliente |
+| GET | /api/Cuotas/mis-cuotas | Cuotas del cliente |
+| POST | /api/Pagos | Registrar pago |
+| GET | /api/Pagos/mis-pagos | Historial de pagos |
+| GET | /api/Dashboard/resumen | Dashboard administrativo |
+| GET | /api/DashboardCliente/resumen | Dashboard del cliente |
+| GET | /api/Notificaciones | Notificaciones personales |
+
+## Notificaciones en tiempo real
+
+El sistema utiliza SignalR para comunicar eventos relacionados con:
+
+- Préstamos aprobados y rechazados.
+- Pagos confirmados.
+- Cuotas próximas a vencer.
+- Cuotas vencidas.
+- Préstamos finalizados.
+
+Hub de notificaciones:
 
 ```text
 /hubs/notificaciones
 ```
 
-Eventos disponibles:
+## Alcance académico
 
-- NuevaNotificacion
-- ActualizarContador
+Este proyecto fue desarrollado con fines educativos.
 
-## Integración con el frontend
-
-La API está diseñada para integrarse con una aplicación
-frontend desarrollada utilizando:
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui
-
-## Alcance y limitaciones
-
-Este sistema ha sido desarrollado con fines académicos.
-
-- Los pagos son registrados de manera simulada.
-- No existe integración con pasarelas de pago reales.
-- La recuperación de contraseña utiliza códigos de
-  prueba registrados en la terminal de desarrollo.
-- Los comprobantes son documentos internos del sistema.
-- Los límites de solicitudes se almacenan en memoria.
-- No está preparado para operaciones financieras reales.
+- Los pagos son registrados de manera simulada, sin integración con pasarelas bancarias reales.
+- Los códigos de recuperación de contraseña se generan en el entorno de desarrollo, sin envío real de correos.
+- Los comprobantes son internos y no tienen validez tributaria.
+- La configuración está orientada al desarrollo local, no a producción.
 
 ## Estado del proyecto
 
-Backend desarrollado para su integración con el frontend.
+Backend funcional para demostración académica, con integración mediante API REST y SignalR.
 
-## Autor
+---
 
-Estudiante de Desarrollo de Software — SENATI.
-
-Proyecto académico 2026.
+**FinanTech Solutions | Desarrollo de Software — SENATI | 2026**
